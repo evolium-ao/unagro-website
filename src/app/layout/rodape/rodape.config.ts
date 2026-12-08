@@ -1,3 +1,4 @@
+import { EMAIL_INSTITUCIONAL, SEDE_INSTITUCIONAL } from '../../core/dados/contactos-institucionais';
 import { CaminhoDicionario } from '../../core/traducao/dicionario';
 
 export interface ItemRodape {
@@ -41,6 +42,10 @@ export const COLUNAS_RODAPE: ColunaRodape[] = [
     itens: [
       { label: 'rodape.portalEstudante', path: '/estudantes' },
       { label: 'rodape.processoAdmissao', path: '/candidaturas' },
+      // O submenu "Candidaturas" do cabeçalho só existe depois de um clique (JS):
+      // estes links no rodapé são o caminho que o Google segue até às duas páginas.
+      { label: 'nav.candidaturasMenu.estudantes', path: '/candidaturas/estudantes' },
+      { label: 'nav.candidaturasMenu.docentes', path: '/candidaturas/docentes' },
       { label: 'rodape.apoioEstudante', path: '/estudantes' },
       { label: 'nav.formacoes', path: '/formacoes' },
       { label: 'rodape.bolsasEstudo', path: '/candidaturas' },
@@ -49,9 +54,9 @@ export const COLUNAS_RODAPE: ColunaRodape[] = [
 ];
 
 export const CONTACTOS_RODAPE: ContactoRodape[] = [
-  { icone: 'map-pin', valor: 'Estrada Nacional 230, Huambo, Angola' },
-  { icone: 'phone', valor: '+244 923 000 000', href: 'tel:+244923000000' },
-  { icone: 'mail', valor: 'geral@unagro.ao', href: 'mailto:geral@unagro.ao' },
+  // Sem telefone: a instituição ainda não tem um número público (ver contactos-institucionais.ts).
+  { icone: 'map-pin', valor: SEDE_INSTITUCIONAL.pt },
+  { icone: 'mail', valor: EMAIL_INSTITUCIONAL, href: `mailto:${EMAIL_INSTITUCIONAL}` },
 ];
 
 export const REDES_SOCIAIS_RODAPE: RedeSocialRodape[] = [

@@ -342,79 +342,131 @@ export const pt = {
       fechar: 'Fechar a nossa história',
     },
   },
+  seo: {
+    nomeInstituicao: 'Universidade de Agronegócio de Angola',
+    descricaoInstituicao:
+      'A UNAGRO — Universidade de Agronegócio de Angola — forma profissionais em agronomia, agronegócio e ciências agropecuárias, com investigação aplicada e inovação.',
+    palavrasChaveBase:
+      'UNAGRO, Universidade de Agronegócio de Angola, AgroSophia, universidade agrária Angola, universidade de agronomia Angola, agronegócio Angola, ensino superior agrícola, universidade Icolo e Bengo, Unagro, Agrosophia, Unagro Angola, Agrosophia Angola, universidade Agrosophia, Agro Sophia',
+  },
   rotas: {
     inicio: {
-      titulo: 'Início',
+      titulo: 'Universidade de Agronegócio de Angola',
       descricao:
-        'Portal institucional da UNAGRO — ensino superior de excelência nas ciências agropecuárias.',
+        'UNAGRO, a Universidade de Agronegócio de Angola: cursos superiores de agronomia e agronegócio, formações, investigação, eventos e candidaturas abertas.',
+      palavrasChave:
+        'UNAGRO, universidade Angola, universidade agronomia, cursos de agronegócio, ensino superior Luanda, faculdade de agronomia, licenciatura agronomia Angola',
     },
     sobre: {
       titulo: 'Sobre a UNAGRO',
-      descricao: 'Conheça a história, missão, visão e valores da UNAGRO.',
+      descricao:
+        'Conheça a UNAGRO: história, missão, visão, pilares, órgãos de gestão, faculdades, departamentos e cursos da Universidade de Agronegócio de Angola.',
+      palavrasChave:
+        'sobre a UNAGRO, história da UNAGRO, missão e visão, faculdades UNAGRO, departamentos, órgãos de gestão, reitoria, governança universitária',
     },
     desenvolvimento: {
-      titulo: 'Desenvolvimento',
-      descricao: 'Investigação aplicada, extensão e transferência de conhecimento da UNAGRO.',
+      titulo: 'Investigação e Desenvolvimento',
+      descricao:
+        'Investigação aplicada da UNAGRO: projectos, linhas de investigação, laboratórios, investigadores e publicações científicas em agronomia e agronegócio em Angola.',
+      palavrasChave:
+        'investigação agrícola Angola, pesquisa agronomia, projectos de investigação, publicações científicas, laboratórios agrícolas, extensão rural, inovação agrária',
     },
     hub: {
-      titulo: 'HUB UNAGRO',
-      descricao: 'Inovação, empreendedorismo e ligação ao mercado agropecuário no HUB UNAGRO.',
+      titulo: 'HUB UNAGRO — Inovação e Startups',
+      descricao:
+        'HUB UNAGRO: inovação, empreendedorismo e startups do agronegócio. Conheça projectos inovadores, apoie ideias e ligue-se ao mercado agropecuário angolano.',
+      palavrasChave:
+        'HUB UNAGRO, startups agrícolas, agritech Angola, empreendedorismo agrícola, incubadora, inovação no agronegócio, projectos inovadores',
     },
     candidaturas: {
-      titulo: 'Candidaturas',
-      descricao: 'Saiba como se candidatar aos cursos da UNAGRO.',
+      titulo: 'Candidaturas e Admissão',
+      descricao:
+        'Candidaturas abertas na UNAGRO: requisitos, documentos, prazos, fases e bolsas de estudo. Saiba como se candidatar aos cursos de agronomia e agronegócio.',
+      palavrasChave:
+        'candidaturas UNAGRO, admissão universidade, inscrições abertas, exame de acesso, bolsas de estudo Angola, como entrar na universidade, requisitos de candidatura',
     },
     candidaturaDocentes: {
       titulo: 'Candidatura de Docentes',
-      descricao: 'Recrutamento docente da UNAGRO: vantagens, requisitos e processo de candidatura.',
+      descricao:
+        'Trabalhe na UNAGRO: recrutamento de docentes e investigadores em agronomia e agronegócio. Veja as vantagens, os requisitos e envie a sua candidatura online.',
+      palavrasChave:
+        'vagas docentes Angola, recrutamento de professores, emprego universidade, docente universitário, carreira académica, candidatura docente UNAGRO',
     },
     inscricao: {
-      titulo: 'Inscrição',
-      descricao: 'Formulário de inscrição no processo selectivo da UNAGRO.',
+      titulo: 'Inscrição de Estudantes',
+      descricao:
+        'Inscreva-se na UNAGRO: formulário online de candidatura de estudantes, em passos simples, com envio de documentos para os cursos de agronomia e agronegócio.',
+      palavrasChave:
+        'inscrição UNAGRO, formulário de candidatura, inscrição online universidade, candidatura estudante, matrícula, ingresso no ensino superior',
     },
     detalheCurso: {
       titulo: 'Curso',
-      descricao: 'Detalhes do curso na UNAGRO.',
+      descricao:
+        'Curso da UNAGRO: plano curricular, duração, saídas profissionais, requisitos de acesso e candidatura na Universidade de Agronegócio de Angola.',
+      palavrasChave:
+        'curso de agronomia, curso de agronegócio, licenciatura, plano curricular, saídas profissionais, cursos superiores Angola',
     },
     estudantes: {
       titulo: 'Espaço do Estudante',
-      descricao: 'Acesso à intranet, avisos e notícias académicas.',
+      descricao:
+        'Espaço do Estudante UNAGRO: acesso à intranet, avisos, calendário académico, notícias e apoio ao estudante da Universidade de Agronegócio de Angola.',
+      palavrasChave:
+        'portal do estudante, intranet UNAGRO, avisos académicos, calendário académico, apoio ao estudante, vida académica',
     },
     detalheProjeto: {
-      titulo: 'Projeto',
-      descricao: 'Detalhes do projecto de investigação e extensão.',
+      titulo: 'Projecto',
+      descricao:
+        'Projecto de investigação e extensão da UNAGRO: objectivos, equipa, resultados, documentos e publicações. Saiba como apoiar ou participar.',
+      palavrasChave:
+        'projecto de investigação, extensão rural, agricultura sustentável, segurança alimentar, desenvolvimento rural Angola',
     },
     detalheNoticia: {
       titulo: 'Notícia',
-      descricao: 'Notícia da UNAGRO — o artigo completo e outras notícias recentes.',
+      descricao:
+        'Notícias da UNAGRO: actualidade académica, institucional e científica da Universidade de Agronegócio de Angola. Leia o artigo completo e outras notícias.',
+      palavrasChave: 'notícias UNAGRO, actualidade universitária, notícias agronegócio Angola, comunicados',
     },
     eventos: {
       titulo: 'Eventos',
-      descricao: 'Próximos eventos académicos e institucionais da UNAGRO.',
+      descricao:
+        'Agenda de eventos da UNAGRO: conferências, fóruns, workshops e feiras de agronegócio em Angola. Veja as datas e inscreva-se nos próximos eventos.',
+      palavrasChave:
+        'eventos UNAGRO, conferências agronomia, workshops agrícolas, feira de agronegócio, agenda académica, fóruns Angola',
     },
     formacoes: {
-      titulo: 'Formações',
-      descricao: 'Cursos de curta duração e certificação profissional.',
+      titulo: 'Formações e Cursos de Curta Duração',
+      descricao:
+        'Formações da UNAGRO: cursos de curta duração, especializações e certificação profissional em agronomia, agronegócio e gestão agrícola. Inscreva-se já.',
+      palavrasChave:
+        'cursos de curta duração, formação profissional, certificação, cursos agrícolas, formação em agronegócio, capacitação, cursos online Angola',
     },
     contactos: {
       titulo: 'Contactos',
-      descricao: 'Entre em contacto com a UNAGRO.',
+      descricao:
+        'Contacte a UNAGRO por e-mail, veja a localização em Icolo e Bengo, a 50 km de Luanda, e agende uma visita à Universidade de Agronegócio de Angola.',
+      palavrasChave:
+        'contactos UNAGRO, e-mail UNAGRO, localização, Icolo e Bengo, universidade perto de Luanda, agendar visita, onde fica a UNAGRO',
     },
     alumni: {
       titulo: 'Alumni',
-      descricao: 'Rede de antigos alunos da UNAGRO.',
+      descricao:
+        'Rede Alumni da UNAGRO: histórias de antigos alunos, percursos profissionais e oportunidades de ligação entre graduados da Universidade de Agronegócio de Angola.',
+      palavrasChave: 'alumni UNAGRO, antigos alunos, graduados, rede de ex-alunos, carreira em agronegócio',
     },
     entrar: {
       titulo: 'Entrar',
       descricao: 'Acesso à conta UNAGRO — candidaturas, inscrições e percurso académico.',
+      palavrasChave: 'entrar, login UNAGRO, conta',
     },
     registo: {
       titulo: 'Criar conta',
       descricao: 'Crie a sua conta UNAGRO para se candidatar aos cursos e acompanhar o processo.',
+      palavrasChave: 'criar conta, registo UNAGRO',
     },
     naoEncontrada: {
       titulo: 'Página não encontrada',
       descricao: 'A página que procura não existe.',
+      palavrasChave: '',
     },
   },
 } satisfies Dicionario;

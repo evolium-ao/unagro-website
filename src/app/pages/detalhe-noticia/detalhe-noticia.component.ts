@@ -192,7 +192,17 @@ export class DetalheNoticiaComponent {
   constructor() {
     effect(() => {
       const noticia = this.noticia();
-      this.seo.definirTituloDinamico(noticia ? noticia.titulo : null);
+      this.seo.definirConteudoDinamico(
+        noticia
+          ? {
+              titulo: noticia.titulo,
+              descricao: noticia.resumo || noticia.conteudo,
+              imagem: noticia.imagem,
+              tipo: 'article',
+              dataPublicacao: noticia.data,
+            }
+          : null,
+      );
     });
   }
 }
