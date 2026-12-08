@@ -441,7 +441,9 @@ export class DetalheProjetoComponent {
   constructor() {
     effect(() => {
       const projeto = this.projeto();
-      this.seo.definirTituloDinamico(projeto ? projeto.titulo : null);
+      this.seo.definirConteudoDinamico(
+        projeto ? { titulo: projeto.titulo, descricao: projeto.resumo, imagem: projeto.imagem_url } : null,
+      );
     });
 
     /**

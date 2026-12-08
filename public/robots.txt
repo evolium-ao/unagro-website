@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /entrar
-Disallow: /registo
+
+# /entrar e /registo ficam fora do índice com `noindex` (ver app.routes.ts).
+# Não os bloquear aqui: com Disallow o Google não lê a página e nunca vê o noindex.
 
 Sitemap: https://agrosophia.ao/sitemap.xml

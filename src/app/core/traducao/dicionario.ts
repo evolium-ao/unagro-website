@@ -306,26 +306,45 @@ export interface Dicionario {
       fechar: string;
     };
   };
-  rotas: {
-    inicio: { titulo: string; descricao: string };
-    sobre: { titulo: string; descricao: string };
-    desenvolvimento: { titulo: string; descricao: string };
-    hub: { titulo: string; descricao: string };
-    candidaturas: { titulo: string; descricao: string };
-    candidaturaDocentes: { titulo: string; descricao: string };
-    inscricao: { titulo: string; descricao: string };
-    detalheCurso: { titulo: string; descricao: string };
-    estudantes: { titulo: string; descricao: string };
-    detalheProjeto: { titulo: string; descricao: string };
-    detalheNoticia: { titulo: string; descricao: string };
-    eventos: { titulo: string; descricao: string };
-    formacoes: { titulo: string; descricao: string };
-    contactos: { titulo: string; descricao: string };
-    alumni: { titulo: string; descricao: string };
-    entrar: { titulo: string; descricao: string };
-    registo: { titulo: string; descricao: string };
-    naoEncontrada: { titulo: string; descricao: string };
+  /** Textos de SEO comuns a todo o site (palavras-chave da marca, nome da instituição). */
+  seo: {
+    /** Nome completo da instituição, usado nos dados estruturados (JSON-LD). */
+    nomeInstituicao: string;
+    /** Descrição da instituição para o JSON-LD `CollegeOrUniversity`. */
+    descricaoInstituicao: string;
+    /** Palavras-chave juntas às de cada rota: variantes do nome e da área. */
+    palavrasChaveBase: string;
   };
+  rotas: {
+    inicio: RotaSeo;
+    sobre: RotaSeo;
+    desenvolvimento: RotaSeo;
+    hub: RotaSeo;
+    candidaturas: RotaSeo;
+    candidaturaDocentes: RotaSeo;
+    inscricao: RotaSeo;
+    detalheCurso: RotaSeo;
+    estudantes: RotaSeo;
+    detalheProjeto: RotaSeo;
+    detalheNoticia: RotaSeo;
+    eventos: RotaSeo;
+    formacoes: RotaSeo;
+    contactos: RotaSeo;
+    alumni: RotaSeo;
+    entrar: RotaSeo;
+    registo: RotaSeo;
+    naoEncontrada: RotaSeo;
+  };
+}
+
+/**
+ * SEO de uma rota. `descricao` entre 120 e 160 caracteres (o Google corta o
+ * resto); `palavrasChave` separadas por vírgula, com variantes de pesquisa.
+ */
+export interface RotaSeo {
+  titulo: string;
+  descricao: string;
+  palavrasChave: string;
 }
 
 type UniaoChaves<T, Prefixo extends string> = {
