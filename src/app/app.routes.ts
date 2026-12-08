@@ -14,7 +14,7 @@ export const routes: Routes = [
       {
         path: '',
         loadComponent: () => import('./pages/entrar/entrar.component').then((m) => m.EntrarComponent),
-        data: { tituloChave: 'rotas.entrar.titulo', descricaoChave: 'rotas.entrar.descricao' },
+        data: { tituloChave: 'rotas.entrar.titulo', descricaoChave: 'rotas.entrar.descricao', indexar: false },
       },
     ],
   },
@@ -25,7 +25,7 @@ export const routes: Routes = [
       {
         path: '',
         loadComponent: () => import('./pages/registo/registo.component').then((m) => m.RegistoComponent),
-        data: { tituloChave: 'rotas.registo.titulo', descricaoChave: 'rotas.registo.descricao' },
+        data: { tituloChave: 'rotas.registo.titulo', descricaoChave: 'rotas.registo.descricao', indexar: false },
       },
     ],
   },

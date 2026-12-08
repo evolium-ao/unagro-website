@@ -293,7 +293,22 @@ export class DetalheCursoComponent {
   constructor() {
     effect(() => {
       const curso = this.curso();
-      this.seo.definirTituloDinamico(curso ? curso.titulo : null);
+      // A API raramente traz resumo do curso: sem ele, a descrição de partilha
+      // monta-se com os dados que existem sempre (grau, faculdade, duração).
+      this.seo.definirConteudoDinamico(
+        curso
+          ? {
+              titulo: curso.titulo,
+              descricao:
+                curso.resumo ||
+                this.traducao.getTraducao([
+                  `${curso.grau} em ${curso.titulo} na UNAGRO — ${curso.faculdade}. Duração: ${curso.duracao}, regime ${curso.regime}. Plano curricular, saídas profissionais e candidaturas.`,
+                  `${curso.grau} in ${curso.titulo} at UNAGRO — ${curso.faculdade}. Duration: ${curso.duracao}, ${curso.regime}. Curriculum, career paths and admissions.`,
+                ]),
+              imagem: curso.imagem,
+            }
+          : null,
+      );
     });
   }
 }

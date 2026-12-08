@@ -335,79 +335,131 @@ export const en = {
       fechar: 'Close our history',
     },
   },
+  seo: {
+    nomeInstituicao: 'Universidade de Agronegócio de Angola',
+    descricaoInstituicao:
+      'UNAGRO — the Angola Agribusiness University — trains professionals in agronomy, agribusiness and agricultural sciences, with applied research and innovation.',
+    palavrasChaveBase:
+      'UNAGRO, Angola Agribusiness University, Universidade de Agronegócio de Angola, AgroSophia, agricultural university Angola, agronomy university, agribusiness Angola, university Icolo e Bengo, Unagro, Agrosophia, Unagro Angola, Agrosophia Angola, Agrosophia university, Agro Sophia',
+  },
   rotas: {
     inicio: {
-      titulo: 'Home',
+      titulo: 'Angola Agribusiness University',
       descricao:
-        'UNAGRO institutional portal — higher education excellence in agricultural sciences.',
+        'UNAGRO, the Angola Agribusiness University: degrees in agronomy and agribusiness, short courses, research, events and open admissions.',
+      palavrasChave:
+        'UNAGRO, university in Angola, agronomy university, agribusiness degree, higher education Luanda, agriculture faculty, agronomy degree Angola',
     },
     sobre: {
       titulo: 'About UNAGRO',
-      descricao: "Learn about UNAGRO's history, mission, vision and values.",
+      descricao:
+        "Discover UNAGRO: history, mission, vision, institutional pillars, governing bodies, faculties, departments and courses of the Angola Agribusiness University.",
+      palavrasChave:
+        'about UNAGRO, UNAGRO history, mission and vision, UNAGRO faculties, departments, governing bodies, rectorate, university governance',
     },
     desenvolvimento: {
-      titulo: 'Development',
-      descricao: 'UNAGRO applied research, outreach and knowledge transfer.',
+      titulo: 'Research and Development',
+      descricao:
+        "UNAGRO applied research: projects, research lines, laboratories, researchers and scientific publications in agronomy and agribusiness in Angola.",
+      palavrasChave:
+        'agricultural research Angola, agronomy research, research projects, scientific publications, agricultural laboratories, rural extension, agricultural innovation',
     },
     hub: {
-      titulo: 'UNAGRO HUB',
-      descricao: 'Innovation, entrepreneurship and market links at the UNAGRO HUB.',
+      titulo: 'UNAGRO HUB — Innovation and Startups',
+      descricao:
+        'UNAGRO HUB: innovation, entrepreneurship and agribusiness startups. Discover innovative projects, back new ideas and connect with the Angolan agri-food market.',
+      palavrasChave:
+        'UNAGRO HUB, agricultural startups, agritech Angola, agricultural entrepreneurship, incubator, agribusiness innovation, innovative projects',
     },
     candidaturas: {
       titulo: 'Admissions',
-      descricao: 'Find out how to apply to UNAGRO courses.',
+      descricao:
+        'UNAGRO admissions are open: requirements, documents, deadlines, phases and scholarships. Find out how to apply to the agronomy and agribusiness degrees.',
+      palavrasChave:
+        'UNAGRO admissions, university admission, open applications, entrance exam, scholarships Angola, how to apply to university, application requirements',
     },
     candidaturaDocentes: {
       titulo: 'Faculty Applications',
-      descricao: 'UNAGRO faculty recruitment: benefits, requirements and how to apply.',
+      descricao:
+        'Work at UNAGRO: recruitment of lecturers and researchers in agronomy and agribusiness. See the benefits and requirements, and submit your application online.',
+      palavrasChave:
+        'lecturer jobs Angola, faculty recruitment, university jobs, university lecturer, academic career, UNAGRO faculty application',
     },
     inscricao: {
-      titulo: 'Enrolment',
-      descricao: 'UNAGRO admissions enrolment form.',
+      titulo: 'Student Enrolment',
+      descricao:
+        'Apply to UNAGRO: online student application form in simple steps, with document upload, for the agronomy and agribusiness degrees.',
+      palavrasChave:
+        'UNAGRO enrolment, application form, online university application, student application, registration, higher education entry',
     },
     detalheCurso: {
       titulo: 'Course',
-      descricao: 'Course details at UNAGRO.',
+      descricao:
+        'UNAGRO course: curriculum, duration, career paths, entry requirements and how to apply at the Angola Agribusiness University.',
+      palavrasChave:
+        'agronomy degree, agribusiness degree, bachelor degree, curriculum, career paths, university courses Angola',
     },
     estudantes: {
       titulo: 'Student Hub',
-      descricao: 'Intranet access, notices and academic news.',
+      descricao:
+        'UNAGRO Student Hub: intranet access, notices, academic calendar, news and student support at the Angola Agribusiness University.',
+      palavrasChave:
+        'student portal, UNAGRO intranet, academic notices, academic calendar, student support, student life',
     },
     detalheProjeto: {
       titulo: 'Project',
-      descricao: 'Research and outreach project details.',
+      descricao:
+        'UNAGRO research and outreach project: goals, team, results, documents and publications. Find out how to support or take part.',
+      palavrasChave:
+        'research project, rural extension, sustainable agriculture, food security, rural development Angola',
     },
     detalheNoticia: {
       titulo: 'News',
-      descricao: 'UNAGRO news — the full article and other recent stories.',
+      descricao:
+        'UNAGRO news: academic, institutional and scientific updates from the Angola Agribusiness University. Read the full article and other recent stories.',
+      palavrasChave: 'UNAGRO news, university news, agribusiness news Angola, press releases',
     },
     eventos: {
       titulo: 'Events',
-      descricao: "UNAGRO's upcoming academic and institutional events.",
+      descricao:
+        'UNAGRO events calendar: conferences, forums, workshops and agribusiness fairs in Angola. See the dates and register for upcoming events.',
+      palavrasChave:
+        'UNAGRO events, agronomy conferences, agricultural workshops, agribusiness fair, academic calendar, forums Angola',
     },
     formacoes: {
-      titulo: 'Short Courses',
-      descricao: 'Short courses and professional certification.',
+      titulo: 'Short Courses and Training',
+      descricao:
+        'UNAGRO training: short courses, specialisations and professional certification in agronomy, agribusiness and farm management. Enrol now.',
+      palavrasChave:
+        'short courses, professional training, certification, agricultural courses, agribusiness training, capacity building, online courses Angola',
     },
     contactos: {
       titulo: 'Contact',
-      descricao: 'Get in touch with UNAGRO.',
+      descricao:
+        'Contact UNAGRO by e-mail, see our location in Icolo e Bengo, 50 km from Luanda, and book a visit to the Angola Agribusiness University.',
+      palavrasChave:
+        'UNAGRO contact, UNAGRO e-mail, location, Icolo e Bengo, university near Luanda, book a visit, where is UNAGRO',
     },
     alumni: {
       titulo: 'Alumni',
-      descricao: 'UNAGRO alumni network.',
+      descricao:
+        'UNAGRO Alumni network: stories from former students, career paths and opportunities to connect with graduates of the Angola Agribusiness University.',
+      palavrasChave: 'UNAGRO alumni, former students, graduates, alumni network, agribusiness careers',
     },
     entrar: {
       titulo: 'Sign in',
       descricao: 'UNAGRO account access — applications, enrolments and academic record.',
+      palavrasChave: 'sign in, UNAGRO login, account',
     },
     registo: {
       titulo: 'Create account',
       descricao: 'Create your UNAGRO account to apply for courses and follow the process.',
+      palavrasChave: 'create account, UNAGRO sign up',
     },
     naoEncontrada: {
       titulo: 'Page not found',
       descricao: 'The page you are looking for does not exist.',
+      palavrasChave: '',
     },
   },
 } satisfies Dicionario;
