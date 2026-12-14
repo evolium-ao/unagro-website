@@ -1,7 +1,7 @@
 # TODO-OWASP — unagro-site
 
 Gerado: 2026-12-11 · Reauditoria: 2026-12-11 (sem achados novos; 5 pendentes confirmadas no código) · Relatório: relatorio-unagro-site-owasp.pdf
-Pendentes: 4 (Crítica 0 · Alta 0 · Média 0 · Baixa 4) · Resolvidas: 4
+Pendentes: 2 (Crítica 0 · Alta 0 · Média 0 · Baixa 2) · Resolvidas: 6
 
 Resolver uma de cada vez com `/diagnostic-web-app tarefa`.
 
@@ -35,17 +35,19 @@ Resolver uma de cada vez com `/diagnostic-web-app tarefa`.
 - **Recomendação:** Cookie `HttpOnly; Secure; SameSite` emitido pela API (Sanctum SPA); ou guardar expiração, criar acção de saída com `terminar()` + endpoint de logout que revogue o token; aplicar CSP (OWASP-003).
 - **Resolvida:** 2026-12-11 — sessão guardada com prazo (7 dias com "Lembrar-me", 12 h sem); expirada, malformada ou no formato antigo é apagada ao ler; `tokenValido()` termina a sessão fora do prazo; o interceptor só envia token válido e termina a sessão num 401 da API; `sair()` revoga o token em `POST /v1/auth/utente/logout` e o botão "Sair" (só com sessão) limpa sempre a sessão local. 5 testes novos; `ng test` 25/25 e build OK. Pendente no backend: cookie HttpOnly/Sanctum SPA e expiração do token no servidor (ficheiros: sessao.service.ts, sessao.service.spec.ts, token.interceptor.ts, autenticacao.service.ts, barra-topo.component.ts)
 
-## [ ] OWASP-005 · Baixa · A02 Configuração — E-mail pessoal no bundle público e enviado ao serviço de tradução
+## [x] OWASP-005 · Baixa · A02 Configuração — E-mail pessoal no bundle público e enviado ao serviço de tradução
 - **Localização:** `src/environments/environment.production.ts:12` · `src/app/core/traducao/traducao-automatica.service.ts:40`
 - **Evidência:** `traducaoEmail: 'a****@evolium.ao'` · `parametros['de'] = environment.traducaoEmail`
 - **Impacto:** Endereço de um colaborador legível por qualquer visitante (spam/phishing); quota MyMemory associada esgotável por terceiros.
 - **Recomendação:** Endereço institucional genérico ou remover; idealmente traduzir no backend/servidor SSR.
+- **Resolvida:** 2026-12-14 — e-mail removido (`traducaoEmail: ''`) nos dois environments, com comentário a explicar porquê; o serviço já ignora o valor vazio, por isso a MyMemory passa a usar a quota anónima por visitante. Nenhuma ocorrência do domínio do e-mail em `src/` nem em `dist/`; build OK (14 rotas pré-renderizadas); `ng test` 25/25 OK. Limite: o endereço continua no histórico git (ficheiros: environment.ts, environment.production.ts)
 
-## [ ] OWASP-006 · Baixa · A03 Supply Chain — Dependências transitivas do Express e de ferramentas com avisos
+## [x] OWASP-006 · Baixa · A03 Supply Chain — Dependências transitivas do Express e de ferramentas com avisos
 - **Localização:** `package.json:28` (express 5.2.1 → proxy-addr 2.0.7, body-parser 2.3.0, qs 6.15.3) · `@ng-icons/core → ajv → fast-uri 3.1.6`
 - **Evidência:** `npm audit`: proxy-addr GHSA-jqcg-44mw-7w3h, body-parser GHSA-27r3-jxmh-p828, qs (2 avisos), fast-uri (7 avisos)
 - **Impacto:** Baixo hoje (sem `trust proxy`, sem body parsers, fast-uri só em ferramentas); explorável se essas funcionalidades forem activadas.
 - **Recomendação:** `npm update express` / `npm audit fix`; revisão periódica de dependências no CI.
+- **Resolvida:** 2026-12-14 — express 5.2.1 → 5.3.0; proxy-addr 2.0.7 → 2.0.8, body-parser 2.3.0 → 2.4.0, qs 6.15.3 → 6.17.2, fast-uri 3.1.6 → 3.1.9 (sem saltos major). `npm audit --omit=dev` sem vulnerabilidades; os 4 pacotes já não aparecem no audit completo. `npm run build` OK (14 rotas pré-renderizadas); `ng test` 25/25 OK. Fora do âmbito: avisos restantes só em ferramentas de desenvolvimento (tar, undici, cross-spawn, vitest, hono, localtunnel/axios…) e os que exigem Angular 22 (ficheiros: package.json, package-lock.json)
 
 ## [ ] OWASP-007 · Baixa · A04 Criptografia — API de desenvolvimento acedida por HTTP sem TLS
 - **Localização:** `src/environments/environment.ts:16`

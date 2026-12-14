@@ -25,7 +25,12 @@ export const environment = {
    * E-mail opcional enviado à MyMemory (`api.mymemory.translated.net`) para
    * traduzir conteúdo vindo da API — ver `TraducaoAutomaticaService`. Sem
    * chave nenhuma, mas com este campo preenchido o limite diário de tradução
-   * sobe de ~1000 para ~10000 palavras. Deixa vazio para não mandar nenhum.
+   * sobe de ~1000 para ~10000 palavras.
+   *
+   * Fica vazio (OWASP-005): a tradução corre no navegador, por isso o e-mail
+   * ficaria legível no bundle público e a quota dele seria partilhada (e
+   * esgotável) por todos os visitantes. Vazio, cada visitante usa a quota
+   * anónima do próprio IP. Nunca pôr aqui um e-mail pessoal.
    */
-  traducaoEmail: 'admiro.andre@evolium.ao',
+  traducaoEmail: '',
 };

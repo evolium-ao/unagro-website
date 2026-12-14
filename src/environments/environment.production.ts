@@ -9,5 +9,6 @@ export const environment = {
   apiUrl: 'https://apiunagro.evofenix.it.ao/api',
   /** Endereço público do site, sem barra no fim — base dos links que se partilham. */
   siteUrl: 'https://agrosophia.ao',
-  traducaoEmail: 'admiro.andre@evolium.ao',
+  /** Vazio de propósito: ver o comentário em `environment.ts`. */
+  traducaoEmail: '',
 };
