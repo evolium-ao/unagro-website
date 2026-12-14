@@ -3,6 +3,9 @@
 @import 'tailwindcss';
 @import '@evolium-kit/toolkit/styles/evolium-theme.css';
 @import '@evolium-kit/toolkit/styles/evolium-components.css';
+/* Inter servida pelo próprio site (OWASP-008): sem CSS de terceiros nem pedidos ao Google. */
+@import '@fontsource-variable/inter/opsz.css';
+@import '@fontsource-variable/inter/opsz-italic.css';
 
 /*
  * Toolkit Evolium, ligada só para o evo-text-field (sem provideEvoTheme nem modo escuro).
@@ -13,7 +16,7 @@
   --evo-color-primary: #1b4d3e;
   --evo-color-primary-hover: #143b2f;
   --evo-color-primary-soft: #e3f1e7;
-  --evo-font-sans: 'Inter', sans-serif;
+  --evo-font-sans: 'Inter Variable', 'Inter', sans-serif;
 }
 
 @theme {
@@ -48,7 +51,7 @@ html {
 *,
 html,
 body {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter Variable", "Inter", sans-serif;
   font-optical-sizing: auto;
   font-weight: 500;
   font-style: normal;
@@ -62,19 +65,19 @@ body {
 }
 
 .inter-500 {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter Variable", "Inter", sans-serif;
   font-optical-sizing: auto;
   font-weight: 500;
   font-style: normal;
 }
 .inter-700 {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter Variable", "Inter", sans-serif;
   font-optical-sizing: auto;
   font-weight: 700;
   font-style: normal;
 }
 .inter-900 {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter Variable", "Inter", sans-serif;
   font-optical-sizing: auto;
   font-weight: 900;
   font-style: normal;

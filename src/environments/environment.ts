@@ -8,13 +8,14 @@ export const environment = {
   /**
    * Raiz da API da Unagro, **já com o `/api`** e sem barra no fim. Toda a
    * chamada HTTP do site passa por aqui, via `ApiService`.
-   * Documentação interactiva dos endpoints: `http://192.168.1.252:8001/docs/api`
+   * Documentação interactiva dos endpoints: `/docs/api` na raiz do servidor
    * (o esquema OpenAPI em bruto está em `/docs/api.json`).
+   *
+   * Sempre HTTPS (OWASP-007): por HTTP o login e o token Bearer passam em claro
+   * na rede. Para testar contra um servidor local, ele tem de ter TLS (ex.:
+   * mkcert) e essa alteração não se commita.
    */
-  // A oferta da candidatura docente (`/candidaturas-docentes/areas`) e o novo
-  // `CandidaturaDocenteRequest` só existem, por agora, no servidor da rede local.
-  apiUrl: 'http://192.168.1.252:8001/api',
-  //apiUrl: 'https://apiunagro.evofenix.it.ao/api',
+  apiUrl: 'https://apiunagro.evofenix.it.ao/api',
   /**
    * Endereço público do site, sem barra no fim — base dos links que se
    * partilham (SEO: canónico e Open Graph). É o de produção também aqui, para

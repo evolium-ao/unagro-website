@@ -16,8 +16,8 @@ app.disable('x-powered-by');
 /**
  * Content-Security-Policy do site. Cada origem externa está aqui por uma razão:
  * a API (`environment.apiUrl`, por isso o ambiente de desenvolvimento também
- * funciona), a MyMemory (`TraducaoAutomaticaService`), o Google Fonts
- * (`index.html`) e o mapa do Google (`MapaGoogleComponent`). As imagens vêm em
+ * funciona), a MyMemory (`TraducaoAutomaticaService`) e o mapa do Google
+ * (`MapaGoogleComponent`). As fontes são servidas pelo próprio site. As imagens vêm em
  * URLs da API, daí `https:` no `img-src`. Um recurso externo novo tem de entrar
  * aqui, ou o navegador bloqueia-o.
  *
@@ -29,8 +29,8 @@ app.disable('x-powered-by');
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' data: https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
   "img-src 'self' data: blob: https:",
   `connect-src 'self' ${new URL(environment.apiUrl).origin} https://api.mymemory.translated.net`,
   'frame-src https://www.google.com',

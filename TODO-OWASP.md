@@ -1,7 +1,7 @@
 # TODO-OWASP — unagro-site
 
 Gerado: 2026-12-11 · Reauditoria: 2026-12-11 (sem achados novos; 5 pendentes confirmadas no código) · Relatório: relatorio-unagro-site-owasp.pdf
-Pendentes: 2 (Crítica 0 · Alta 0 · Média 0 · Baixa 2) · Resolvidas: 6
+Pendentes: 0 (Crítica 0 · Alta 0 · Média 0 · Baixa 0) · Resolvidas: 8
 
 Resolver uma de cada vez com `/diagnostic-web-app tarefa`.
 
@@ -49,14 +49,16 @@ Resolver uma de cada vez com `/diagnostic-web-app tarefa`.
 - **Recomendação:** `npm update express` / `npm audit fix`; revisão periódica de dependências no CI.
 - **Resolvida:** 2026-12-14 — express 5.2.1 → 5.3.0; proxy-addr 2.0.7 → 2.0.8, body-parser 2.3.0 → 2.4.0, qs 6.15.3 → 6.17.2, fast-uri 3.1.6 → 3.1.9 (sem saltos major). `npm audit --omit=dev` sem vulnerabilidades; os 4 pacotes já não aparecem no audit completo. `npm run build` OK (14 rotas pré-renderizadas); `ng test` 25/25 OK. Fora do âmbito: avisos restantes só em ferramentas de desenvolvimento (tar, undici, cross-spawn, vitest, hono, localtunnel/axios…) e os que exigem Angular 22 (ficheiros: package.json, package-lock.json)
 
-## [ ] OWASP-007 · Baixa · A04 Criptografia — API de desenvolvimento acedida por HTTP sem TLS
+## [x] OWASP-007 · Baixa · A04 Criptografia — API de desenvolvimento acedida por HTTP sem TLS
 - **Localização:** `src/environments/environment.ts:16`
 - **Evidência:** `apiUrl: 'http://192.168.1.252:8001/api'`
 - **Impacto:** Credenciais de login e token Bearer em claro na rede local; IP interno exposto no repositório.
 - **Recomendação:** HTTPS na API de desenvolvimento (ex.: mkcert) ou staging com TLS; contas de teste sem dados reais.
+- **Resolvida:** 2026-12-14 — `apiUrl` de desenvolvimento passa para o staging HTTPS (`https://apiunagro.evofenix.it.ao/api`, que já responde 200 em `/candidaturas-docentes/areas`); IP interno retirado do `environment.ts`, com nota a exigir TLS num servidor local. Builds de produção e de desenvolvimento OK; `ng test` 25/25 OK. Limite: POST do `CandidaturaDocenteRequest` não verificado no staging; o IP ainda aparece em documentação interna (`.claude/`) e num comentário em `autenticacao.service.ts:38`, fora do bundle (ficheiros: environment.ts)
 
-## [ ] OWASP-008 · Baixa · A08 Integridade — Folhas de estilo de CDN externo sem integridade verificável
+## [x] OWASP-008 · Baixa · A08 Integridade — Folhas de estilo de CDN externo sem integridade verificável
 - **Localização:** `src/index.html:32-37`
 - **Evidência:** `<link href="https://fonts.googleapis.com/css2?..." rel="stylesheet">` sem `integrity`
 - **Impacto:** Dependência de conteúdo de terceiros não verificado; obriga a abrir a CSP a domínios externos (o CSS do Google Fonts não aceita SRI).
 - **Recomendação:** Alojar as fontes localmente (woff2 em `public/` ou `@fontsource/*`).
+- **Resolvida:** 2026-12-14 — Inter alojada no site com `@fontsource-variable/inter` 5.3.2 (opsz + itálico, importada em `styles.css`; família "Inter Variable" com "Inter" de reserva); removidas as `<link>` e `preconnect` do Google Fonts (Raleway e Quicksand não eram usadas); CSP sem `fonts.googleapis.com`/`fonts.gstatic.com` (`style-src`/`font-src` só `'self'`). Sem referências ao Google Fonts em `src/` nem `dist/`; 14 woff2 (694 KB, descarregados por subconjunto) no build; build OK (14 rotas) e `ng test` 25/25 OK (ficheiros: package.json, package-lock.json, src/styles.css, src/index.html, src/server.ts)
