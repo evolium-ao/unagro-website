@@ -21,6 +21,15 @@ export class AutenticacaoService {
       )
       .then(paraSessao);
   }
+
+  /**
+   * Revoga o token actual na API (`POST /v1/auth/utente/logout`). O
+   * `tokenInterceptor` junta o token; quem chama limpa a sessão local mesmo
+   * que isto falhe.
+   */
+  sair(signal?: AbortSignal): Promise<unknown> {
+    return this.api.post('v1/auth/utente/logout', undefined, { signal });
+  }
 }
 
 /**

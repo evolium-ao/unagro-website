@@ -42,7 +42,12 @@
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": ["*"]
+              "allowedHosts": [
+                "agrosophia.ao",
+                "*.agrosophia.ao",
+                "unagro.evofenix.it.ao",
+                "localhost"
+              ]
             },
             "ssr": {
               "entry": "src/server.ts"
