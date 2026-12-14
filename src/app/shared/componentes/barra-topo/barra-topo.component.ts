@@ -1,5 +1,7 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { AutenticacaoService } from '../../../core/servicos/autenticacao.service';
+import { SessaoService } from '../../../core/servicos/sessao.service';
 import { ContainerPaginaComponent } from '../container-pagina/container-pagina.component';
 import { TraducaoService } from '../../../core/traducao/traducao.service';
 import { Idioma } from '../../../core/traducao/idioma';
@@ -69,6 +71,17 @@ import { IconeComponent } from '../icone/icone.component';
             <app-icone nome="search" [tamanho]="15" [espessuraTraco]="2.5" />
           </button> -->
 
+          @if (sessao.autenticado()) {
+            <button
+              type="button"
+              class="ml-1 inline-flex cursor-pointer items-center rounded-full border border-white/30 px-3 py-1 text-[11px] font-semibold text-white transition-colors duration-200 hover:border-secondary hover:bg-white/10 hover:text-secondary disabled:opacity-60"
+              [disabled]="aSair()"
+              (click)="sair()"
+            >
+              {{ traducao.getTraducao(['Sair', 'Sign out']) }}
+            </button>
+          }
+
           <!-- Entrada na conta. A rota canónica é \`/entrar\`; \`/login\` existe
                como redireccionamento, para endereços partilhados de fora. -->
           <!-- <a
@@ -85,6 +98,28 @@ import { IconeComponent } from '../icone/icone.component';
 })
 export class BarraTopoComponent {
   protected readonly traducao = inject(TraducaoService);
+  protected readonly sessao = inject(SessaoService);
+  private readonly autenticacao = inject(AutenticacaoService);
+  private readonly router = inject(Router);
+  protected readonly aSair = signal(false);
+
+  /**
+   * Revoga o token na API e limpa sempre a sessão local — mesmo com a API em
+   * baixo ou o token já inválido, quem carrega em "Sair" tem de ficar de fora.
+   */
+  protected async sair(): Promise<void> {
+    this.aSair.set(true);
+    try {
+      await this.autenticacao.sair();
+    } catch {
+      // Revogação falhou (rede, 401): a sessão local termina na mesma.
+    } finally {
+      this.sessao.terminar();
+      this.aSair.set(false);
+      await this.router.navigateByUrl('/');
+    }
+  }
+
   items: { label: string; link: string; fragment?: string }[] = [
     { label: 'Faculdades e Departamentos', link: '/sobre', fragment: 'faculdades-departamentos' },
     { label: 'Contactos', link: '/contactos' },
